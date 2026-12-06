@@ -19,6 +19,6 @@ int main()
             if(i + a[i] + 1 > n) dp[i] = dp[i + 1] + 1;
             else dp[i] = min(dp[i + 1] + 1, dp[i + a[i] + 1]);
         }
-        cout << dp[0] << "\n";
+        cout << dp[0] << endl; //
     }
 }
