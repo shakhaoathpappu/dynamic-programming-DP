@@ -1,0 +1,39 @@
+#include<bits/stdc++.h>
+using namespace std;
+#define int long long
+
+int n, a[202020], dp[202020];
+vector<int> V[202020];
+
+void solve() {
+	cin >> n;
+	for(int i = 1; i <= n; i++) {
+		V[i].clear();
+		cin >> a[i];
+		dp[i] = 0;
+	}
+	for(int i = 1; i <= n; i++) {
+		if(i >= a[i] + 1) {
+			V[i - a[i]].push_back(i);
+		}
+	}
+	dp[0] = 1;
+	for(int i = 1; i <= n; i++) {
+		if(!dp[i - 1]) continue;
+		int c = a[i];
+		int l = i + 1, r = l + c - 1;
+		if(r <= n) {
+			dp[r] = 1;
+		}
+		for(int j = 0; j < V[i].size(); j++) {
+			dp[V[i][j]] = 1;
+		}
+	}
+	if(dp[n]) cout << "YES" << endl;
+	else cout << "NO" << endl;
+}
+signed main() {
+	int t;
+	cin >> t;
+	while(t--) solve();
+}
