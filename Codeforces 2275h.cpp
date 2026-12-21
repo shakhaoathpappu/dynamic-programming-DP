@@ -43,10 +43,12 @@ void inc(int &x, int y) {
 void pappu() {
     cin >> n >> m;
     int ans = 0;
+
     for (int i = 1; i <= n * m; i++) {
         cin >> a[i];
         a[i] = (a[i] % MOD + MOD) % MOD;
     }
+
     for (int i = 1; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
             if (i % 2 == 1 && j % 2 == 1) {
@@ -56,16 +58,19 @@ void pappu() {
             }
         }
     }
+
     for (int i = 2; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
             inc(pre[id(i, j)], pre[id(i - 1, j)]);
         }
     }
+
     for (int i = 1; i <= n; i++) {
         for (int j = 2; j <= m; j++) {
             inc(pre[id(i, j)], pre[id(i, j - 1)]);
         }
     }
+
     for (int i = 1; i <= n; i++) {
         if ((i + n) % 2 == 0) {
             for (int j = 1; j <= m; j++) {
@@ -76,6 +81,7 @@ void pappu() {
             }
         }
     }
+
     for (int i = 1; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
             if (i % 2 == 1 && (j + m) % 2 == 0) {
@@ -85,16 +91,19 @@ void pappu() {
             }
         }
     }
+
     for (int i = 2; i <= n; i++) {
         for (int j = 1; j <= m; j++) {
             inc(pre[id(i, j)], pre[id(i - 1, j)]);
         }
     }
+
     for (int i = 1; i <= n; i++) {
         for (int j = m - 1; j >= 1; j--) {
             inc(pre[id(i, j)], pre[id(i, j + 1)]);
         }
     }
+
     for (int i = 2; i <= n; i++) {
         if ((i + n) % 2 == 0) {
             for (int j = 1; j < m; j += 2) {
@@ -103,10 +112,12 @@ void pappu() {
             }
         }
     }
+
     ans = (2 * ans) % MOD;
     if ((n + m) % 2 == 1) {
         ans = (MOD - ans) % MOD;
     }
+
     if (n % 2 == 1 && m % 2 == 1) {
         for (int i = 1; i <= n; i += 2) {
             for (int j = 1; j <= m; j += 2) {
@@ -115,6 +126,7 @@ void pappu() {
             }
         }
     }
+
     cout << ans << endl;
 }
 
@@ -126,4 +138,3 @@ tc;
 return 0;
 
 }
-```[cite: 1]
